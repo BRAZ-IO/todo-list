@@ -1,5 +1,108 @@
 package com.example.todolist.service;
 
+import com.example.todolist.entity.Todo;
+import com.example.todolist.repository.TodoRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
 public class TodoServiceImpl implements TodoService {
-    // Service implementation will be added here
+    
+    @Autowired
+    private TodoRepository todoRepository;
+    
+    @Override
+    public List<Todo> getAllTodos() {
+        return todoRepository.findAll();
+    }
+    
+    @Override
+    public Optional<Todo> getTodoById(Long id) {
+        return todoRepository.findById(id);
+    }
+    
+    @Override
+    public Todo createTodo(Todo todo) {
+        if (todo.getTitle() == null || todo.getTitle().trim().isEmpty()) {
+            throw new IllegalArgumentException("Title cannot be null or empty");
+        }
+        todo.setCompleted(false);
+        return todoRepository.save(todo);
+    }
+    
+    @Override
+    public Todo updateTodo(Long id, Todo todo) {
+        Optional<Todo> existingTodo = todoRepository.findById(id);
+        if (existingTodo.isEmpty()) {
+            throw new RuntimeException("Todo not found with id: " + id);
+        }
+        
+        Todo todoToUpdate = existingTodo.get();
+        if (todo.getTitle() != null && !todo.getTitle().trim().isEmpty()) {
+            todoToUpdate.setTitle(todo.getTitle());
+        }
+        if (todo.getDescription() != null) {
+            todoToUpdate.setDescription(todo.getDescription());
+        }
+        if (todo.getCompleted() != null) {
+            todoToUpdate.setCompleted(todo.getCompleted());
+        }
+        
+        return todoRepository.save(todoToUpdate);
+    }
+    
+    @Override
+    public void deleteTodo(Long id) {
+        if (!todoRepository.existsById(id)) {
+            throw new RuntimeException("Todo not found with id: " + id);
+        }
+        todoRepository.deleteById(id);
+    }
+    
+    @Override
+    public List<Todo> getTodosByStatus(Boolean completed) {
+        return todoRepository.findByCompleted(completed);
+    }
+    
+    @Override
+    public List<Todo> searchTodosByTitle(String title) {
+        return todoRepository.findByTitleContainingIgnoreCase(title);
+    }
+    
+    @Override
+    public Todo markAsCompleted(Long id) {
+        Optional<Todo> todo = todoRepository.findById(id);
+        if (todo.isEmpty()) {
+            throw new RuntimeException("Todo not found with id: " + id);
+        }
+        
+        Todo todoToUpdate = todo.get();
+        todoToUpdate.setCompleted(true);
+        return todoRepository.save(todoToUpdate);
+    }
+    
+    @Override
+    public Todo markAsPending(Long id) {
+        Optional<Todo> todo = todoRepository.findById(id);
+        if (todo.isEmpty()) {
+            throw new RuntimeException("Todo not found with id: " + id);
+        }
+        
+        Todo todoToUpdate = todo.get();
+        todoToUpdate.setCompleted(false);
+        return todoRepository.save(todoToUpdate);
+    }
+    
+    @Override
+    public long getPendingTodosCount() {
+        return todoRepository.countPendingTodos();
+    }
+    
+    @Override
+    public long getCompletedTodosCount() {
+        return todoRepository.countCompletedTodos();
+    }
 }
