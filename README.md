@@ -1,43 +1,98 @@
-# Todo List in Java
+# Todo-List Backend
 
-A simple todo list implemented in Java using `ArrayList`.
+This is the backend for the **Todo-List application**, written in **Java**.  
+It lets you manage tasks (todos) and is designed to be easy to extend into a full REST API later.
 
-## Features
 
-- ✅ Add new tasks
-- 🗑️ Remove existing tasks
-- 📋 Display all tasks
-- 🚪 Exit the program
+## What it does
 
-## How to Run
+- Add tasks  
+- Remove tasks  
+- View all tasks  
+- Simple command-line interface  
+- Ready for future REST API integration  
 
-1. Compile the file:
-   ```bash
-   javac TodoList.java
-   ```
 
-2. Run the program:
-   ```bash
-   java TodoList
-   ```
+## Getting Started
 
-## How to Use
+### Prerequisites
 
-The program displays a menu with 4 options:
+- Java JDK 8 or higher  
 
-1. **Add** - Type a new task to add to the list
-2. **Remove** - Choose the task number you want to remove
-3. **Show** - Displays all registered tasks
-4. **Exit** - Closes the program
+### Clone and run
 
-## Code Structure
+```bash
+git clone https://github.com/BRAZ-IO/todo-list.git
+cd todo-list
+javac -d bin src/backend/*.java
+java -cp bin Main
+````
 
-- `ArrayList<String> todos` - Stores the tasks
-- `addTodo(String item)` - Adds a task
-- `removeTodo(int index)` - Removes a task by index
-- `displayTodos()` - Shows all tasks
+Follow the menu in the terminal:
 
-## Requirements
+1. Add Task
+2. Remove Task
+3. Show All Tasks
+4. Exit
 
-- Java JDK 8 or higher
-- Terminal/command line for execution
+---
+
+## Future API (planned)
+
+If we turn this into a REST API, it could have endpoints like:
+
+| Method | Endpoint    | Description    |
+| ------ | ----------- | -------------- |
+| GET    | /tasks      | List all tasks |
+| POST   | /tasks      | Add a new task |
+| PUT    | /tasks/{id} | Update a task  |
+| DELETE | /tasks/{id} | Remove a task  |
+
+Example request to add a task:
+
+```json
+{
+  "title": "Buy groceries",
+  "description": "Milk, eggs, bread"
+}
+```
+
+Example response:
+
+```json
+{
+  "id": 1,
+  "title": "Buy groceries",
+  "description": "Milk, eggs, bread",
+  "status": "pending"
+}
+```
+
+---
+
+## Improvements we want to do
+
+* Make it a real REST API with Spring Boot
+* Add Swagger/OpenAPI docs
+* Store tasks in a real database (PostgreSQL)
+* Add authentication (JWT)
+* Pagination for large lists
+* Docker support
+* Logging and audit trails
+* CI/CD pipeline
+
+
+## Contributing
+
+* Fork the repo
+* Create a new branch
+* Make your changes
+* Commit and push
+* Open a Pull Request
+
+
+## License
+
+MIT License.
+
+
