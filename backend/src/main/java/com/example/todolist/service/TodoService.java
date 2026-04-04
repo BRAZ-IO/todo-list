@@ -1,30 +1,24 @@
 package com.example.todolist.service;
 
 import com.example.todolist.entity.Todo;
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import java.util.Optional;
 
 public interface TodoService {
-    
-    List<Todo> getAllTodos();
-    
+
+    Page<Todo> getAllTodos(Pageable pageable);
+    Page<Todo> getTodosByStatus(Boolean completed, Pageable pageable);
+    Page<Todo> searchTodosByTitle(String title, Pageable pageable);
+
     Optional<Todo> getTodoById(Long id);
-    
     Todo createTodo(Todo todo);
-    
     Todo updateTodo(Long id, Todo todo);
-    
     void deleteTodo(Long id);
-    
-    List<Todo> getTodosByStatus(Boolean completed);
-    
-    List<Todo> searchTodosByTitle(String title);
-    
     Todo markAsCompleted(Long id);
-    
     Todo markAsPending(Long id);
-    
+
     long getPendingTodosCount();
-    
     long getCompletedTodosCount();
 }
