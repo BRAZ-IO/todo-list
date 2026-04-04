@@ -1,6 +1,8 @@
 package com.example.todolist.service;
 
 import com.example.todolist.entity.Todo;
+import com.example.todolist.exception.TodoNotFoundException;
+import com.example.todolist.exception.InvalidTodoException;
 import com.example.todolist.repository.TodoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -27,7 +29,7 @@ public class TodoServiceImpl implements TodoService {
     @Override
     public Todo createTodo(Todo todo) {
         if (todo.getTitle() == null || todo.getTitle().trim().isEmpty()) {
-            throw new IllegalArgumentException("Title cannot be null or empty");
+            throw new InvalidTodoException("Title cannot be null or empty");
         }
         todo.setCompleted(false);
         return todoRepository.save(todo);
@@ -37,7 +39,7 @@ public class TodoServiceImpl implements TodoService {
     public Todo updateTodo(Long id, Todo todo) {
         Optional<Todo> existingTodo = todoRepository.findById(id);
         if (existingTodo.isEmpty()) {
-            throw new RuntimeException("Todo not found with id: " + id);
+            throw new TodoNotFoundException("Todo not found with id: " + id);
         }
         
         Todo todoToUpdate = existingTodo.get();
@@ -57,7 +59,7 @@ public class TodoServiceImpl implements TodoService {
     @Override
     public void deleteTodo(Long id) {
         if (!todoRepository.existsById(id)) {
-            throw new RuntimeException("Todo not found with id: " + id);
+            throw new TodoNotFoundException("Todo not found with id: " + id);
         }
         todoRepository.deleteById(id);
     }
@@ -76,7 +78,7 @@ public class TodoServiceImpl implements TodoService {
     public Todo markAsCompleted(Long id) {
         Optional<Todo> todo = todoRepository.findById(id);
         if (todo.isEmpty()) {
-            throw new RuntimeException("Todo not found with id: " + id);
+            throw new TodoNotFoundException("Todo not found with id: " + id);
         }
         
         Todo todoToUpdate = todo.get();
@@ -88,7 +90,7 @@ public class TodoServiceImpl implements TodoService {
     public Todo markAsPending(Long id) {
         Optional<Todo> todo = todoRepository.findById(id);
         if (todo.isEmpty()) {
-            throw new RuntimeException("Todo not found with id: " + id);
+            throw new TodoNotFoundException("Todo not found with id: " + id);
         }
         
         Todo todoToUpdate = todo.get();
