@@ -9,6 +9,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -23,13 +24,28 @@ public class TodoServiceImpl implements TodoService {
     }
 
     @Override
+    public List<Todo> getAllTodos() {
+        return todoRepository.findAll();
+    }
+
+    @Override
     public Page<Todo> getTodosByStatus(Boolean completed, Pageable pageable) {
         return todoRepository.findByCompleted(completed, pageable);
     }
 
     @Override
+    public List<Todo> getTodosByStatus(Boolean completed) {
+        return todoRepository.findByCompleted(completed);
+    }
+
+    @Override
     public Page<Todo> searchTodosByTitle(String title, Pageable pageable) {
         return todoRepository.findByTitleContainingIgnoreCase(title, pageable);
+    }
+
+    @Override
+    public List<Todo> searchTodosByTitle(String title) {
+        return todoRepository.findByTitleContainingIgnoreCase(title);
     }
 
     @Override
