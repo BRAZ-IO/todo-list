@@ -1,0 +1,23 @@
+# Build folders
+/target/
+/bin/
+
+# IDEs
+.idea/
+*.iml
+*.iws
+.vscode/
+
+# Logs
+*.log
+
+# Environment variables
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
